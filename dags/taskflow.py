@@ -1,0 +1,30 @@
+from airflow.decorators import dag, task
+# from airflow.operators.python import get_current_context
+from datetime import datetime
+
+
+####### DAG Configuration####################
+@dag(
+    start_date=datetime(2025,1,1),
+    schedule='@daily',
+    catchup=False,
+    tags=['taskflow'] # dag name 
+)
+
+
+def taskflow():
+    
+    @task
+    def task_a():
+        print("Task A")
+        return 42
+    
+    @task
+    def task_b(value):
+        print("Task B")
+        print(value)
+
+    task_b(task_a())
+
+
+taskflow()
